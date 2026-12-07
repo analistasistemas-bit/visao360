@@ -1,27 +1,45 @@
 # Visão 360 - Avil
 
-Sistema de gestão e capacitação para as lojas Avil.
+Sistema web para gestão e capacitação de lojas Avil, com foco em leitura guiada de conteúdo, acompanhamento de progresso e exportação de PDF.
 
-## Funcionalidades Principais
-- **Leitor de E-book PWA**: Carregamento instantâneo via renderização diferida e otimização PWA para Mobile Chrome.
-- **Integração Supabase**: Autenticação e persistência de dados via banco relacional.
+## Stack atual
+- React 19 + Vite 7
+- Tailwind CSS 4
+- InsForge SDK (`@insforge/sdk`) para autenticação e banco
+- `jspdf` + `modern-screenshot` para exportação de PDF
+- `vite-plugin-pwa` para experiência instalável/offline
 
-## Estrutura de Engenharia (Staff/Elite)
-Este projeto segue rigorosamente o padrão de engenharia definido em `CLAUDE.md`:
-- `tasks/todo.md`: Roadmap ativo e status de desenvolvimento.
-- `tasks/lessons.md`: Log de aprendizados técnicos e prevenção de erros.
-- `docs/adr/`: Registros de Decisões Arquiteturais.
-- `docs/runbooks/`: Procedimentos operacionais e de deploy.
+## Funcionalidades principais
+- Leitor de e-book com navegação por capítulos e progresso.
+- Fluxo de autenticação com e-mail/senha e verificação OTP.
+- Painel administrativo para gestão de dados de apoio.
+- Exportação de PDF com estratégia robusta para evitar nome de arquivo em UUID.
 
-Currently, two official plugins are available:
+## Estrutura de engenharia
+Este projeto segue as diretrizes de `CLAUDE.md`:
+- `tasks/todo.md`: roadmap ativo e status de desenvolvimento.
+- `tasks/lessons.md`: lições aprendidas e regras preventivas.
+- `docs/`: documentação técnica centralizada.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Execução local
+1. Instale dependências:
+```bash
+npm install
+```
+2. Configure o arquivo `.env` com as variáveis do InsForge.
+3. Inicie o ambiente:
+```bash
+npm run dev
+```
 
-## React Compiler
+## Scripts
+- `npm run dev`: ambiente de desenvolvimento.
+- `npm run build`: build de produção.
+- `npm run lint`: análise estática do código.
+- `npm run preview`: preview local do build.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Referências de documentação
+- [`docs/README.md`](./docs/README.md): índice técnico.
+- [`docs/architecture.md`](./docs/architecture.md): arquitetura e fluxo principal.
+- [`docs/auth-system.md`](./docs/auth-system.md): autenticação e sessão.
+- [`docs/pdf-export-guide.md`](./docs/pdf-export-guide.md): exportação de PDF.

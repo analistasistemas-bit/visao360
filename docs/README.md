@@ -21,4 +21,4 @@ Toda alteração estrutural ou em funcionalidades críticas (como autenticação
 > A documentação da função de **Download de PDF** é essencial para evitar regressões que causem o erro de arquivos renomeados para UUID. Sempre consulte o manual antes de alterar o CSS global ou a lógica do `App.jsx`.
 
 ---
-*Atualizado em: Fevereiro de 2026*
+*Atualizado em: 2026-02-25*

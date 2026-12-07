@@ -5,7 +5,7 @@ O projeto **Visão 360** (antigo "Projeto Problemas Avil") é um ecossistema dig
 ## Stack Tecnológica
 
 - **Frontend:** React 19 (Vite)
-- **Estilização:** TailwindCSS 4 + DaisyUI (Temas modernos, OKLCH colors)
+- **Estilização:** Tailwind CSS 4 (via `@tailwindcss/vite`)
 - **Ícones:** Lucide React
 - **Backend/Auth:** InsForge SDK (Auth, Database, Storage)
 - **PWA:** `vite-plugin-pwa` para suporte a instalação mobile e cache offline.
@@ -19,7 +19,7 @@ O projeto **Visão 360** (antigo "Projeto Problemas Avil") é um ecossistema dig
 ├── public/             # Ativos estáticos públicos (logo.jpeg, manifest, ícones)
 ├── src/
 │   ├── components/     # Componentes React reutilizáveis (Login, UserProfile, EbookReader)
-│   ├── contexts/       # Contextos (AuthContext)
+│   ├── contexts/       # Contextos e provider de auth (AuthContext.js, AuthProvider.jsx)
 │   ├── lib/            # Clientes de integração (insforge.js)
 │   ├── utils/          # Funções auxiliares (pdfExport.js)
 │   ├── App.jsx         # Orquestrador principal da aplicação
@@ -33,11 +33,11 @@ O projeto **Visão 360** (antigo "Projeto Problemas Avil") é um ecossistema dig
 
 ```mermaid
 graph TD
-    A[Usuário] --> B(App.js)
+    A[Usuário] --> B(App.jsx)
     B --> C{Autenticado?}
     C -- Não --> D[Login Component]
     C -- Sim --> E[E-book / Plano de Ação]
-    D --> F[InsForge Auth SDK]
+    D --> F[AuthProvider + InsForge Auth SDK]
     F -->|OTP Email| G[Servidor InsForge]
     E --> H[pdfExport Utility]
     H --> I[Download PDF]
