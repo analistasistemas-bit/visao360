@@ -19,7 +19,7 @@ graph LR
 
 ### Design Trade-offs
 - **Client-Side First:** Toda a lógica de progresso é mantida no cliente para velocidade instantânea. O Auth do InsForge é a única ponte externa real.
-- **Atomic Components:** Os componentes são mantidos pequenos e especialistas (ex: `UserProfile`).
+- **Componentes Híbridos:** Existem componentes pequenos especializados (ex: `UserProfile`) e componentes grandes (`App.jsx`, `EbookReader.jsx`) em plano de modularização.
 
 ---
 
@@ -27,8 +27,8 @@ graph LR
 
 ### Parte I: Fundamentos
 - **Framework:** React 19. Familiarize-se com Hooks (`useState`, `useEffect`, `useRef`).
-- **Estilo:** TailwindCSS 4. Usamos tokens customizados definidos no `index.css`.
-- **Auth:** InsForge. Olhe `src/lib/insforge.js` para ver a inicialização.
+- **Estilo:** Tailwind CSS 4. Os estilos globais estão em `src/index.css`.
+- **Auth:** InsForge. Veja `src/lib/insforge.js`, `src/contexts/AuthContext.js` e `src/contexts/AuthProvider.jsx`.
 
 ### Parte II: Configuração Dev
 1. Clone o repositório.
@@ -37,7 +37,7 @@ graph LR
 4. Rode: `npm run dev`.
 
 ### Parte III: Navegando no Código
-- Quer mudar o conteúdo do livro? Vá direto no array `EBOOK_DATA` em `App.jsx`.
+- Quer mudar o conteúdo do livro? Comece no array `EBOOK_DATA` em `App.jsx` e no conteúdo renderizado em `src/components/EbookReader.jsx`.
 - Quer ajustar o Login? Edite `src/components/Login.jsx`.
 - Problemas no PDF? O culpado quase sempre é `src/utils/pdfExport.js`.
 

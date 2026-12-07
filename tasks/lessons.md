@@ -1,8 +1,14 @@
 # Aprendizados e Lições Aprendidas
 
+## 2026-02-25 — Drift entre documentação e código
+**Categoria:** processo
+**Causa raiz:** Mudanças de stack e estrutura de arquivos foram aplicadas no código sem atualização sincronizada da documentação principal.
+**Regra preventiva:** Toda mudança estrutural (stack, paths, auth-flow, arquitetura) deve incluir atualização dos docs no mesmo PR/commit.
+**Teste/checagem:** Rodar busca periódica por termos obsoletos e validar caminhos citados nos docs.
+
 ## 2026-02-23 — Sincronização de Metadados Auth -> DB
 **Categoria:** arquitetura
-**Causa raiz:** O nome capturado no Auth do Supabase não era propagado automaticamente para a tabela `profiles` durante o trigger/hook de criação de perfil.
+**Causa raiz:** O nome capturado no Auth do InsForge não era propagado automaticamente para a tabela `profiles` durante o trigger/hook de criação de perfil.
 **Regra preventiva:** Sempre garantir que dados críticos capturados no auth-flow sejam passados explicitamente para o serviço de banco de dados ou recuperados via metadados no primeiro acesso.
 **Teste/checagem:** Monitorar logs de criação de perfil para campos `null`.
 
